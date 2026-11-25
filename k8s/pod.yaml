@@ -1,0 +1,14 @@
+apiVersion: v1   # Tells Kubernetes which API version to use.
+kind: Pod   # Tells Kubernetes to create a Pod
+metadata:
+  name: nest-backend  # Name of your Pod
+  labels:
+    app: nest-backend   # Labels used to identify/select the Pod
+
+spec:
+  containers:  #Containers that will run inside the Pod
+    - name: nest-backend   # Name of the container
+      image: docker.io/library/nest-backend:latest  # 	Docker image used to create the containe
+      imagePullPolicy: IfNotPresent  # IfNotPresent uses a local image if available
+      ports:
+        - containerPort: 3000  # Port your NestJS application listens on inside the container

@@ -1,0 +1,25 @@
+apiVersion: apps/v1 # Tells Kubernetes which API version to use.
+kind: Deployment # Tells Kubernetes what resource you want to create.
+
+metadata:
+  name: nest-backend-deployment # Gives your Deployment a name. use it to manage
+
+spec: # Defines the desired configuration of your Deployment.
+  replicas: 2 # wo running copies of application
+
+  selector: # Tells the Deployment which Pods it is responsible for managing.
+    matchLabels:
+      app: nest-backend # Tells Kubernetes to find Pods with matching labels.
+
+  template:
+    metadata:
+      labels:
+        app: nest-backend # This is the blueprint Kubernetes uses to create Pods. Whenever Kubernetes needs to create a new Pod, it uses this template.
+
+    spec:
+      containers:
+        - name: nest-backend
+          image: nest-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
