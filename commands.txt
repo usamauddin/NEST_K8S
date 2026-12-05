@@ -1,0 +1,8 @@
+kubectl apply -f pod.yaml
+kubectl get pods
+kubectl apply -f deployement.yaml
+kubectl apply -f pod.yaml -f deployment.yaml  run both together
+kubectl delete -f pod.yaml
+kubectl describe pod nest-backend
+kubectl get deployments
+kubectl get svc  verify nodeport
