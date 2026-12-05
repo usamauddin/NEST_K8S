@@ -1,14 +1,25 @@
-apiVersion: v1   # Tells Kubernetes which API version to use.
-kind: Pod   # Tells Kubernetes to create a Pod
+apiVersion: v1 # Kubernetes API version
+kind: Pod # Tells Kubernetes to create a Pod
+
 metadata:
-  name: nest-backend  # Name of your Pod
+  name: nest-backend # Name of the Pod
   labels:
-    app: nest-backend   # Labels used to identify/select the Pod
+    app: nest-backend # Label used to identify and select this Pod
 
 spec:
-  containers:  #Containers that will run inside the Pod
-    - name: nest-backend   # Name of the container
-      image: docker.io/library/nest-backend:latest  # 	Docker image used to create the containe
-      imagePullPolicy: IfNotPresent  # IfNotPresent uses a local image if available
+  containers: # Defines the containers running inside the Pod
+    - name: nest-backend # Name of the container
+      image: nest-backend:latest # Docker image used to create the container
+      imagePullPolicy: IfNotPresent # Uses the local image if available; otherwise pulls it
+
       ports:
-        - containerPort: 3000  # Port your NestJS application listens on inside the container
+        - containerPort: 3000 # Port on which the NestJS application runs inside the container
+
+      volumeMounts: # Connects storage to a folder inside the container
+        - name: app-storage # Name of the volume defined below
+          mountPath: /app/uploads # Folder where the application accesses persistent storage
+
+  volumes: # Defines the storage used by the Pod
+    - name: app-storage # Name used to identify this volume
+      persistentVolumeClaim: # Uses a PVC to provide storage
+        claimName: nest-pvc # Name of the existing PersistentVolumeClaim
